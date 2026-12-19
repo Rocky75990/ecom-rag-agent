@@ -1,0 +1,11 @@
+[project]
+name = "v2-5-hand"
+version = "0.1.0"
+description = "ecom consultation agent v2.5, hand-written"
+requires-python = ">=3.12"
+dependencies = [
+    "openai>=3.65.0",
+]
+
+[tool.uv]
+package = false

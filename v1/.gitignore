@@ -1,0 +1,9 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# 密钥（切勿提交）
+.env
+
+# 生成的数据文件
+*.db

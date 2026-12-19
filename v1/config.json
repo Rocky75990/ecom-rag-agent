@@ -1,0 +1,10 @@
+{
+  "llm": {
+    "chat_completions_url": "https://api.deepseek.com/chat/completions",
+    "api_key": "",
+    "model": "deepseek-chat"
+  },
+  "max_steps": 5,
+  "top_k": 3,
+  "min_score": 7
+}

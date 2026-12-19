@@ -1,0 +1,8 @@
+[project]
+name = "ecom-ai-v4"
+version = "0.1.0"
+description = "电商商品咨询 Agent v4（记忆/状态工程化 + 可观测成本）"
+requires-python = ">=3.9"
+dependencies = [
+    "sentence-transformers>=5.1.2",
+]

@@ -1,0 +1,7 @@
+[server]
+# headless：跳过首次运行的 Email 提示（不写 ~/.streamlit），适合企业/受限环境
+headless = true
+
+[browser]
+# 不收集使用统计
+gatherUsageStats = false

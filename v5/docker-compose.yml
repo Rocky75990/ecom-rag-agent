@@ -1,0 +1,32 @@
+# 运行：docker compose up --build
+# 一键起「MySQL + 应用」，应用通过环境变量切到 MySQL 存储（画像/trace）。
+services:
+  mysql:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: ecom
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    environment:
+      STORE_PROVIDER: mysql
+      MYSQL_HOST: mysql
+      MYSQL_PORT: 3306
+      MYSQL_USER: root
+      MYSQL_PASSWORD: root
+      MYSQL_DATABASE: ecom
+      # DeepSeek key（rerank/路由用），替换成你自己的
+      LLM_RERANK_API_KEY: sk-xxx
+    ports:
+      - "8000:8000"
+    depends_on:
+      mysql:
+        condition: service_healthy

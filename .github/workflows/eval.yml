@@ -1,0 +1,35 @@
+name: eval-gate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r v5/requirements.txt
+
+      - name: Download embedding model (bge-m3)
+        env:
+          HF_ENDPOINT: https://hf-mirror.com
+          HF_HOME: ${{ github.workspace }}/.hf-cache
+        run: |
+          python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('BAAI/bge-m3')"
+
+      - name: Run evaluation gate
+        env:
+          HF_HOME: ${{ github.workspace }}/.hf-cache
+          LLM_RERANK_API_KEY: ${{ secrets.LLM_RERANK_API_KEY }}
+        working-directory: v5
+        run: |
+          python eval/run.py | tee eval.txt
+          grep -E "总体通过率.*100\.0%" eval.txt || (echo "::error::评测门禁未通过"; exit 1)

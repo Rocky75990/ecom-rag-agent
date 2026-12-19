@@ -1,0 +1,24 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# ---- 本地密钥（禁止提交）----
+.env
+
+# ---- 运行产物 ----
+*.db
+*.db-journal
+
+# ---- 个人求职材料（不公开）----
+求职材料/
+
+# ---- 编辑器 / 系统 ----
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log

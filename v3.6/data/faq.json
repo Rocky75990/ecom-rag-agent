@@ -1,0 +1,8 @@
+[
+  {"title": "ANC 主动降噪", "a": "通过拾音器采集环境噪音，结合算法产生与噪音相反波形的频谱，用扬声器回放以抵消噪音。", "category": "faq"},
+  {"title": "续航时间", "a": "单次播放音乐约 7 小时，搭配充电盒约 24 小时。", "category": "faq"},
+  {"title": "蓝牙版本", "a": "蓝牙版本 5.3。", "category": "faq"},
+  {"title": "降噪深度", "a": "ANC 主动降噪，降噪深度 30dB。", "category": "faq"},
+  {"title": "单只重量", "a": "单只耳机约 4.3g。", "category": "faq"},
+  {"title": "充电口", "a": "USB-C 充电口。", "category": "faq"}
+]

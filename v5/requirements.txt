@@ -1,0 +1,9 @@
+sentence-transformers>=5.1.2
+langgraph>=0.2.0
+langgraph-checkpoint-sqlite>=2.0.0
+fastapi>=0.128.8
+uvicorn[standard]>=0.39.0
+redis>=7.0.1
+fakeredis>=2.41.0
+faiss-cpu>=1.13.0
+pymysql>=1.1.0

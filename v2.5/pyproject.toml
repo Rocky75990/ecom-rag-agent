@@ -1,0 +1,6 @@
+[project]
+name = "ecom-ai-v25"
+version = "0.1.0"
+description = "电商商品咨询 Agent v2.5（混合检索：BM25 + 向量）"
+requires-python = ">=3.9"
+dependencies = []

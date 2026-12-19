@@ -1,0 +1,6 @@
+[project]
+name = "ecom-ai-v3"
+version = "0.1.0"
+description = "电商商品咨询 Agent v3（显式状态机 + 混合检索 + 交叉编码 rerank）"
+requires-python = ">=3.9"
+dependencies = []

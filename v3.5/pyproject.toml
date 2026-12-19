@@ -1,0 +1,6 @@
+[project]
+name = "ecom-ai-v35"
+version = "0.1.0"
+description = "电商商品咨询 Agent v3.5（显式状态机 + 混合检索 + LLM 判官 rerank）"
+requires-python = ">=3.9"
+dependencies = []

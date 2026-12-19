@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>电商 AI 平台 · 架构一页纸</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#ffffff; --ink:#1a1d24; --sub:#5b6472; --line:#e6e8ee;
+    --brand:#3b5bdb; --brand-soft:#eef1fb; --acc:#0ca678; --warn:#f08c00; --danger:#e03131;
+    --l0:#e9ecef; --l1:#dbe4ff; --l2:#d3f9d8; --l3:#fff3bf; --l4:#ffe3e3; --l5:#f3d9fa;
+    --shadow:0 1px 3px rgba(16,24,40,.08);
+  }
+  body[data-theme="dark"]{
+    --bg:#0f1218; --card:#171c26; --ink:#e7eaf0; --sub:#9aa4b5; --line:#262d3b;
+    --brand:#6c8cff; --brand-soft:#1b2440; --acc:#3fcf9d; --warn:#ffc078; --danger:#ff6b6b;
+    --l0:#1c212b; --l1:#1b2742; --l2:#14301f; --l3:#30291a; --l4:#341b1b; --l5:#2d1b32;
+    --shadow:0 1px 3px rgba(0,0,0,.5);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+       background:var(--bg);color:var(--ink);line-height:1.6;font-size:14px}
+  .wrap{max-width:1080px;margin:0 auto;padding:32px 20px 64px}
+  header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:8px}
+  h1{font-size:26px;margin:0;letter-spacing:.5px}
+  .sub{color:var(--sub);font-size:13px;margin-top:6px}
+  .toggle{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:20px;
+          padding:6px 14px;cursor:pointer;font-size:13px}
+  section{margin-top:34px}
+  h2{font-size:17px;margin:0 0 12px;padding-left:10px;border-left:4px solid var(--brand)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:var(--shadow)}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:760px){.grid3,.grid2{grid-template-columns:1fr}}
+  .pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 9px;border-radius:10px;margin-bottom:8px}
+  .k-title{font-weight:700;margin:2px 0 6px}
+  .k-body{color:var(--sub);font-size:13px}
+  .tag-danger{background:#fde2e2;color:var(--danger)} body[data-theme="dark"] .tag-danger{background:#341b1b}
+  .tag-acc{background:#d3f9d8;color:#0b7285} body[data-theme="dark"] .tag-acc{background:#14301f;color:#3fcf9d}
+  .tag-brand{background:var(--brand-soft);color:var(--brand)}
+  /* layers */
+  .layer{display:flex;gap:12px;align-items:stretch;margin-bottom:8px}
+  .layer .lbl{width:74px;flex:0 0 74px;display:flex;align-items:center;justify-content:center;font-size:12px;
+      font-weight:700;border-radius:8px;padding:8px}
+  .layer .body{flex:1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--card);
+      border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+  .chip{font-size:12px;padding:4px 10px;border-radius:7px;background:var(--bg);border:1px solid var(--line)}
+  .l0 .lbl{background:var(--l0);border:1px solid var(--line)} .l0 .body{border-top:2px solid #adb5bd}
+  .l1 .lbl{background:var(--l1)} .l1 .body{border-top:2px solid #4d6bff}
+  .l2 .lbl{background:var(--l2)} .l2 .body{border-top:2px solid #2f9e44}
+  .l3 .lbl{background:var(--l3)} .l3 .body{border-top:2px solid #f59f00}
+  .l4 .lbl{background:var(--l4)} .l4 .body{border-top:2px solid #e03131}
+  .l5 .lbl{background:var(--l5)} .l5 .body{border-top:2px solid #ae3ec9}
+  .cross{color:var(--sub);font-size:12px;margin-top:6px}
+  /* flow */
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .step{background:var(--brand-soft);border:1px solid var(--brand);color:var(--ink);border-radius:8px;
+        padding:7px 12px;font-size:12.5px}
+  .arr{color:var(--sub);font-weight:700}
+  /* eval */
+  .eval-col{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--card)}
+  .eval-col h4{margin:0 0 8px;font-size:14px}
+  .eval-col ul{margin:0;padding-left:18px;color:var(--sub);font-size:12.5px}
+  .eval-col li{margin:4px 0}
+  .o{border-top:3px solid var(--acc)} .q{border-top:3px solid var(--brand)} .e{border-top:3px solid var(--warn)}
+  /* timeline */
+  .tl{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  @media(max-width:760px){.tl{grid-template-columns:1fr}}
+  .phase{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+  .phase .wk{font-size:11px;color:var(--sub)}
+  .phase .nm{font-weight:700;margin:3px 0 6px}
+  .phase .ds{font-size:12px;color:var(--sub)}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--sub);font-weight:600}
+  .note{color:var(--sub);font-size:12px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>电商企业级 AI 平台 · 架构一页纸</h1>
+      <div class="sub">咨询 Agent · 自媒体图文 · 直播切片 · 素材/DAM · 数据中台 · Harness · AI Infra · 评测中台</div>
+    </div>
+    <button class="toggle" onclick="document.body.dataset.theme=document.body.dataset.theme==='dark'?'light':'dark'">切换明暗</button>
+  </header>
+
+  <!-- 核心调整 -->
+  <section>
+    <h2>核心调整（一句话）</h2>
+    <div class="grid3">
+      <div class="card">
+        <span class="pill tag-danger">致命级 · 改顺序</span>
+        <div class="k-title">先闭环，后平台</div>
+        <div class="k-body">用「单品类最小闭环」倒逼数据层与基建长出正确形状；首个可用闭环 ≤ 14 周，不做 12 个月见不到价值的瀑布。</div>
+      </div>
+      <div class="card">
+        <span class="pill tag-danger">致命级 · 拆概念</span>
+        <div class="k-title">双平面 + 数字不出模型</div>
+        <div class="k-body">数据中台拆「分析平面 + 知识平面」；价格/库存/时效走实时工具，RAG 只答半静态知识。</div>
+      </div>
+      <div class="card">
+        <span class="pill tag-brand">高 · 定边界</span>
+        <div class="k-title">该 DAG 用 DAG，该 Agent 用 Agent</div>
+        <div class="k-body">咨询是真 Agent；图文/切片是确定性管线 + 局部 LLM + 人工在环。评测是准入证，不是报告书。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 分层架构 -->
+  <section>
+    <h2>分层架构</h2>
+    <div class="layer l5">
+      <div class="lbl">L5 触点</div>
+      <div class="body">
+        <span class="chip">客服工作台</span><span class="chip">客户 IM / 商城</span><span class="chip">商家后台</span>
+        <span class="chip">素材工作台</span><span class="chip">驾驶舱 / 考核看板</span>
+      </div>
+    </div>
+    <div class="layer l4">
+      <div class="lbl">L4 业务</div>
+      <div class="body">
+        <span class="chip">① 商品咨询 Agent</span><span class="chip">② 自媒体图文 DAG</span>
+        <span class="chip">③ 直播切片 DAG</span><span class="chip">④ 微调服务(P4)</span><span class="chip">⑤ 考核辅助(P4)</span>
+      </div>
+    </div>
+    <div class="layer l3">
+      <div class="lbl">L3 底座</div>
+      <div class="body">
+        <span class="chip">Agent Registry</span><span class="chip">工具网关</span><span class="chip">运行时(状态机/DAG/Loop)</span>
+        <span class="chip">意图识别+路由</span><span class="chip">工作流编排</span><span class="chip">记忆</span>
+        <span class="chip">策略中心(预算/护栏/HITL/灰度)</span><span class="chip">评测接入</span>
+      </div>
+    </div>
+    <div class="layer l2">
+      <div class="lbl">L2 数据</div>
+      <div class="body">
+        <span class="chip">知识平面(解析/切分/索引/版本)</span><span class="chip">分析平面(ODS/DWD/指标)</span>
+        <span class="chip">实时事实工具层</span><span class="chip">素材 / DAM</span>
+      </div>
+    </div>
+    <div class="layer l1">
+      <div class="lbl">L1 Infra</div>
+      <div class="body">
+        <span class="chip">LLM 网关(鉴权/路由/计量/限流/缓存/审计)</span><span class="chip">模型服务</span>
+        <span class="chip">向量库</span><span class="chip">观测(OTel+Langfuse)</span>
+      </div>
+    </div>
+    <div class="layer l0">
+      <div class="lbl">L0 基建</div>
+      <div class="body">
+        <span class="chip">K8s</span><span class="chip">对象存储</span><span class="chip">GPU 池</span><span class="chip">消息队列</span>
+        <span class="chip">CDN</span><span class="chip">数据库</span>
+      </div>
+    </div>
+    <div class="cross">横切：安全合规 ｜ 评测中台 ｜ SDD 流程 ｜ 成本运营 ｜ SRE。L3 Harness 是唯一入口，业务 Agent 不直连底层。</div>
+  </section>
+
+  <!-- 数据流 -->
+  <section>
+    <h2>三条端到端数据流</h2>
+    <div class="card">
+      <p style="margin:0 0 8px"><strong>流 A · 咨询回答</strong></p>
+      <div class="flow">
+        <span class="step">用户</span><span class="arr">→</span><span class="step">网关</span><span class="arr">→</span>
+        <span class="step">意图识别</span><span class="arr">→</span><span class="step">工作流路由</span><span class="arr">→</span>
+        <span class="step">Harness 执行</span><span class="arr">→</span><span class="step">RAG / 工具 / 素材</span><span class="arr">→</span>
+        <span class="step">证据组装</span><span class="arr">→</span><span class="step">生成</span><span class="arr">→</span>
+        <span class="step">合规守卫</span><span class="arr">→</span><span class="step">多模态回答(带引用)</span>
+      </div>
+      <p style="margin:14px 0 8px"><strong>流 B · 素材生产</strong></p>
+      <div class="flow">
+        <span class="step">商品主数据</span><span class="arr">→</span><span class="step">图文/切片 DAG</span><span class="arr">→</span>
+        <span class="step">机审</span><span class="arr">→</span><span class="step">人审(HITL)</span><span class="arr">→</span>
+        <span class="step">DAM 入库</span><span class="arr">→</span><span class="step">被流 A 引用</span>
+      </div>
+      <p style="margin:14px 0 8px"><strong>流 C · 知识更新</strong></p>
+      <div class="flow">
+        <span class="step">权威源变更</span><span class="arr">→</span><span class="step">知识流水线</span><span class="arr">→</span>
+        <span class="step">评测回归</span><span class="arr">→</span><span class="step">灰度</span><span class="arr">→</span><span class="step">全量</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 评测 -->
+  <section>
+    <h2>评测中台 · 3 层 10 维（原 7 维重构）</h2>
+    <div class="grid3">
+      <div class="eval-col o">
+        <h4>业务价值层 Outcome</h4>
+        <ul>
+          <li>① 任务完成 / 业务结果</li>
+          <li>② 事实与时效正确性（新增）</li>
+          <li>③ 多模态交付质量（新增）</li>
+        </ul>
+      </div>
+      <div class="eval-col q">
+        <h4>回答质量层 Quality</h4>
+        <ul>
+          <li>④ 答案正确与完整</li>
+          <li>⑤ 检索召回全面性</li>
+          <li>⑥ 证据支撑（忠实度/引用/无据幻觉）</li>
+          <li>⑦ 过程合理性（轨迹）</li>
+        </ul>
+      </div>
+      <div class="eval-col e">
+        <h4>工程效能层 Engineering</h4>
+        <ul>
+          <li>⑧ 稳定性与鲁棒性</li>
+          <li>⑨ 成本与效率</li>
+          <li>⑩ 安全与权限</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 路线图 -->
+  <section>
+    <h2>实施路线（约 48 周）</h2>
+    <div class="tl">
+      <div class="phase"><div class="wk">P0 · 0–4 周</div><div class="nm">地基与最小闭环</div>
+        <div class="ds">场景边界、知识契约、评测集 v0、最小网关、合规评审</div></div>
+      <div class="phase"><div class="wk">P1 · 5–14 周</div><div class="nm">模块一 MVP</div>
+        <div class="ds">知识平面 v1、实时工具层、咨询 Agent、合规守卫、灰度 10%</div></div>
+      <div class="phase"><div class="wk">P2 · 15–24 周</div><div class="nm">多模态闭环</div>
+        <div class="ds">DAM v1、图文 DAG、切片 DAG、咨询多模态输出</div></div>
+      <div class="phase"><div class="wk">P3 · 25–34 周</div><div class="nm">平台化规模化</div>
+        <div class="ds">Harness 统一、评测全覆盖、成本优化、品类复制 ≤ 2 周</div></div>
+      <div class="phase"><div class="wk">P4 · 35–48 周</div><div class="nm">增强与扩展</div>
+        <div class="ds">按需微调、销售考核辅助、数据飞轮</div></div>
+    </div>
+  </section>
+
+  <!-- 关键数字 -->
+  <section>
+    <h2>关键数字</h2>
+    <div class="card">
+      <table>
+        <tr><th>指标</th><th>目标</th><th>指标</th><th>目标</th></tr>
+        <tr><td>首个可用闭环</td><td>≤ 14 周</td><td>事实错误率</td><td>&lt; 0.5%</td></tr>
+        <tr><td>评测门禁覆盖率</td><td>100%</td><td>单位会话成本</td><td>季度 ↓20%</td></tr>
+        <tr><td>新品类复制周期</td><td>≤ 2 周</td><td>团队规模</td><td>约 14–16 人</td></tr>
+      </table>
+      <div class="note">完整方案见 <code>01</code>（评审与调整）、<code>02</code>（架构与路线）、<code>03</code>（评测）、<code>04</code>（SDD/Harness/Infra）。</div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

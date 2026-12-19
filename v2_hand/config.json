@@ -1,0 +1,15 @@
+{
+  "llm": {
+    "chat_completions_url": "https://api.deepseek.com/chat/completions",
+    "api_key": "",
+    "model": "deepseek-chat"
+  },
+  "retrieval": {
+    "top_k": 5,
+    "k1": 1.5,
+    "b": 0.75
+  },
+  "price": {
+    "value": "199 元"
+  }
+}

@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+*.db
+*.sqlite3
+.env
+.hf-cache/
+.uv-cache/
+eval/results/
+demo_sessions.db
+sessions.db
+knowledge.db

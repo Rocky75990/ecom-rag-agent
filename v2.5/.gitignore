@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# uv / venv
+.venv/
+.uv-cache/
+
+# 密钥（切勿提交）
+.env
+config.json
+
+# 生成的数据文件
+*.db
+*.db-journal
+
+# 评测产物（体积小但属于本机历史，按需保留则删掉这一行）
+eval/results/
+
+# 编辑器
+.idea/
+.vscode/
